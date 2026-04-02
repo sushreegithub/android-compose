@@ -40,7 +40,7 @@ import com.demo.mviapplication.view.MainIntent
 import com.demo.mviapplication.view.MainState
 import com.demo.mviapplication.view.MainViewModel
 import com.demo.mviapplication.view.ViewModelFactory
-import com.demo.mviapplication.view.screens.LoginScreen
+import com.demo.mviapplication.view.screens.search.SearchScreenVM
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
             MviApplicationTheme {
                 Surface(color = MaterialTheme.colorScheme.background) {
                     //MainScreen(vm = mainViewModel, onBtnClick)
-                    LoginScreen()
+                    SearchScreenVM()
                 }
             }
         }
@@ -76,7 +76,7 @@ fun MainScreen(vm: MainViewModel, onBtnClick: () -> Unit) {
     when (state) {
         is MainState.Idle -> IdleScreen(onBtnClick)
         is MainState.Loading -> LoadingScreen()
-        is MainState.Success -> AnimalListScreen(state.animals)
+        is MainState.Success<*> -> AnimalListScreen(state.data as List<Animal>)
         is MainState.Error -> {
             IdleScreen(onBtnClick)
             Toast.makeText(LocalContext.current, state.error, Toast.LENGTH_LONG).show()
